@@ -5,9 +5,8 @@ const IS_DEV =
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080";
 
-// refresh 중복 방지
-let isRefreshing = false;
-let pendingRequests: Array<(token: string) => void> = [];
+// 동시에 여러 요청이 401을 받아도 refresh 요청은 한 번만 보냅니다.
+let refreshPromise: Promise<string> | null = null;
 
 const refreshAccessToken = async (): Promise<string> => {
   const body = IS_DEV
@@ -35,6 +34,16 @@ const clearAuth = () => {
   window.location.href = "/login";
 };
 
+const getRefreshedToken = (): Promise<string> => {
+  if (!refreshPromise) {
+    refreshPromise = refreshAccessToken().finally(() => {
+      refreshPromise = null;
+    });
+  }
+
+  return refreshPromise;
+};
+
 export const fetchWithAuth = async (
   path: string,
   options: RequestInit = {}
@@ -56,25 +65,11 @@ export const fetchWithAuth = async (
 
   if (res.status !== 401) return res;
 
-  // 401 처리: accessToken 갱신 후 재시도
-  if (isRefreshing) {
-    return new Promise((resolve) => {
-      pendingRequests.push(async (newToken) => {
-        resolve(makeRequest(newToken));
-      });
-    });
-  }
-
-  isRefreshing = true;
   try {
-    const newToken = await refreshAccessToken();
-    pendingRequests.forEach((cb) => cb(newToken));
-    pendingRequests = [];
+    const newToken = await getRefreshedToken();
     return makeRequest(newToken);
   } catch {
     clearAuth();
     throw new Error("인증이 만료되었습니다. 다시 로그인해주세요.");
-  } finally {
-    isRefreshing = false;
   }
 };
