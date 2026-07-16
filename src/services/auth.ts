@@ -1,5 +1,6 @@
 import type {
   AuthResponse,
+  EmailAvailabilityResponse,
   LoginRequest,
   SignupRequest,
 } from "@/types/auth";
@@ -31,3 +32,19 @@ export const signup = (data: SignupRequest): Promise<AuthResponse> =>
 
 export const login = (data: LoginRequest): Promise<AuthResponse> =>
   requestAuth("/auth/login", data);
+
+export const checkEmailAvailability = async (
+  email: string
+): Promise<EmailAvailabilityResponse> => {
+  const res = await fetch(
+    `${BASE_URL}/auth/check-email?email=${encodeURIComponent(email)}`,
+    { credentials: "include" }
+  );
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "이메일 중복 확인에 실패했습니다.");
+  }
+
+  return data;
+};
