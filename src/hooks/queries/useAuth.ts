@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation } from "@tanstack/react-query";
-import { login, signup } from "@/services/auth";
+import { checkEmailAvailability, login, signup } from "@/services/auth";
 
 export const useSignup = () =>
   useMutation({
@@ -11,4 +11,9 @@ export const useSignup = () =>
 export const useLogin = () =>
   useMutation({
     mutationFn: login,
+  });
+
+export const useCheckEmail = () =>
+  useMutation({
+    mutationFn: checkEmailAvailability,
   });

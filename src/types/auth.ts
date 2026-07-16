@@ -9,6 +9,11 @@ export interface LoginRequest {
   password: string;
 }
 
+export interface EmailAvailabilityResponse {
+  email: string;
+  available: boolean;
+}
+
 export interface AuthResponse {
   accessToken: string;
   refreshToken?: string;
