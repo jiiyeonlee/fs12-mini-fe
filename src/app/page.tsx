@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import SiteHeader from "@/components/SiteHeader";
 
 const popular = [
   { title: "눈물의 여왕", initial: "눈", platform: "TVING", platformClass: "tving", color: "#e08594", stars: 4, text: "결말까지 보고 나니 여운이 진하네요, 다들 어떻게...", author: "하니", time: "07.12", comments: 128, flag: "pink" },
@@ -46,26 +46,11 @@ function DiaryCard({ diary, isNew = false }: { diary: Diary; isNew?: boolean }) 
 }
 
 export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const { user, logout } = useAuth();
-  const name = user?.name || "게스트";
+  const { user } = useAuth();
 
   return (
     <div className="home-page">
-      <header className="site-header">
-        <Link href="/" className="header-logo"><span className="logo-star" aria-hidden="true">✦</span> MY DRAMA DIARY</Link>
-        <div className="header-right">
-          <Link href={user ? "/products" : "/login"} className="user-chip"><span className="avatar">{name[0]}</span><span>{name}</span></Link>
-          <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="메뉴 열기" aria-expanded={menuOpen}><span /><span /><span /></button>
-        </div>
-      </header>
-      {menuOpen && <button className="nav-overlay" aria-label="메뉴 닫기" onClick={() => setMenuOpen(false)} />}
-      <nav className={`nav-drawer ${menuOpen ? "open" : ""}`} aria-label="전체 메뉴">
-        <span className="ribbon">MENU ✦</span>
-        <div className="drawer-user"><span className="avatar avatar-large">{name[0]}</span><div><strong>{name}</strong><small>{user ? "환영해요!" : "로그인이 필요해요"}</small></div></div>
-        <a href="#popular">📚 전체보기</a>
-        {user ? <><Link href="/products/new">📝 새 일기 쓰기</Link><Link href="/products">🙋 마이페이지</Link><button className="drawer-btn logout" onClick={logout}>🚪 로그아웃</button></> : <><Link href="/login">🔑 로그인</Link><Link href="/signup">✍️ 회원가입</Link></>}
-      </nav>
+      <SiteHeader />
 
       <section className="page-header">
         <i className="sparkle s1">✦</i><i className="sparkle s2">☆</i><i className="sparkle s3">✧</i><i className="sparkle s4">★</i>
