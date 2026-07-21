@@ -29,6 +29,11 @@ export default function NewProductPage() {
   const [isUploading, setIsUploading] = useState(false);
   const busy = isPending || isUploading;
   const displayName = user?.name || "게스트";
+  const completedTags = tags
+    .split(",")
+    .slice(0, -1)
+    .map((tag) => tag.trim().replace(/^#+/, ""))
+    .filter(Boolean);
 
   const handleImage = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0] ?? null;
@@ -52,7 +57,7 @@ export default function NewProductPage() {
       await createProduct({
         name: dramaTitle.trim(), dramaTitle: name.trim(), price: rating,
         category, s3Key, content: content.trim(),
-        tags: tags.split(",").map((tag) => tag.trim().replace(/^#/, "")).filter(Boolean),
+        tags: completedTags.join(","),
       });
       router.push("/products");
     } catch (requestError) {
@@ -63,7 +68,7 @@ export default function NewProductPage() {
 
   return <div className="write-page">
     <header className="site-header">
-      <Link href="/" className="brand">📔 드라마 다이어리</Link>
+      <Link href="/" className="header-logo"><span className="logo-star" aria-hidden="true">✦</span> MY DRAMA DIARY</Link>
       <div className="header-right">
         <Link href={user ? "/products" : "/login"} className="user-chip"><span className="avatar">{displayName[0]}</span><span>{displayName}</span></Link>
         <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="메뉴 열기" aria-expanded={menuOpen}><span /><span /><span /></button>
@@ -87,7 +92,7 @@ export default function NewProductPage() {
         <div className="write-field"><label htmlFor="review-title">일기 제목 <span>*</span></label><input id="review-title" value={name} onChange={(e) => setName(e.target.value)} placeholder="한 줄로 남기는 오늘의 소감" required /></div>
         <div className="write-field"><label htmlFor="poster-upload">포스터 / 스틸컷 첨부 <span>*</span></label><label className={`upload-box ${preview ? "has-preview" : ""}`} htmlFor="poster-upload">{preview ? <img src={preview} alt="선택한 이미지 미리보기" /> : <><b>🎬</b><strong>클릭해서 이미지 추가하기</strong><small>JPG · PNG, 최대 5MB</small></>}<input type="file" id="poster-upload" accept="image/*" onChange={handleImage} required /></label>{image && <small className="file-name">선택됨: {image.name}</small>}</div>
         <div className="write-field"><label htmlFor="content">내용 <span>*</span></label><textarea id="content" rows={8} value={content} onChange={(e) => setContent(e.target.value)} placeholder="오늘 본 드라마, 어떤 장면이 제일 좋았나요?" required /></div>
-        <div className="write-field"><label htmlFor="tags">태그</label><input id="tags" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="쉼표(,)로 구분해서 입력해 주세요" /><div className="tag-examples"><span>#로맨스</span><span>#힐링</span><span>#완결</span></div></div>
+        <div className="write-field"><label htmlFor="tags">태그</label><input id="tags" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="태그를 입력하고 쉼표(,)로 완료해 주세요" />{completedTags.length > 0 && <div className="tag-examples" aria-label="입력한 태그">{completedTags.map((tag, index) => <span key={`${tag}-${index}`}>#{tag}</span>)}</div>}</div>
         {error && <p className="write-error" role="alert">{error}</p>}
         <div className="write-actions"><Link href="/products" className="write-cancel">취소</Link><button type="submit" className="write-submit" disabled={busy}>{isUploading ? "이미지 올리는 중..." : isPending ? "등록 중..." : "등록하기 ✦"}</button></div>
       </form>
