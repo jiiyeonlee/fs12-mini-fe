@@ -64,7 +64,7 @@ export default function Home() {
         <span className="ribbon">MENU ✦</span>
         <div className="drawer-user"><span className="avatar avatar-large">{name[0]}</span><div><strong>{name}</strong><small>{user ? "환영해요!" : "로그인이 필요해요"}</small></div></div>
         <a href="#popular">📚 전체보기</a>
-        {user ? <><Link href="/products">🙋 마이페이지</Link><button className="drawer-btn logout" onClick={logout}>🚪 로그아웃</button></> : <><Link href="/login">🔑 로그인</Link><Link href="/signup">✍️ 회원가입</Link></>}
+        {user ? <><Link href="/products/new">📝 새 일기 쓰기</Link><Link href="/products">🙋 마이페이지</Link><button className="drawer-btn logout" onClick={logout}>🚪 로그아웃</button></> : <><Link href="/login">🔑 로그인</Link><Link href="/signup">✍️ 회원가입</Link></>}
       </nav>
 
       <section className="page-header">
@@ -83,7 +83,7 @@ export default function Home() {
           <div className="section-head"><h2><span className="section-badge fresh">🆕</span> 방금 올라온 일기</h2><a href="#">더보기 →</a></div>
           <ul className="post-list">{latest.map((diary) => <DiaryCard key={diary.title} diary={diary} isNew />)}</ul>
         </section>
-        <div className="view-all-wrap"><a href="#popular" className="view-all-btn">전체 목록 보러가기 →</a></div>
+        <div className="view-all-wrap">{user ? <Link href="/products/new" className="view-all-btn">새 일기 쓰러가기 ✦</Link> : <Link href="/login" className="view-all-btn">로그인하고 일기 쓰기 →</Link>}</div>
       </main>
     </div>
   );
