@@ -53,7 +53,7 @@ export default function Home() {
   return (
     <div className="home-page">
       <header className="site-header">
-        <Link href="/" className="brand">📔 드라마 다이어리</Link>
+        <Link href="/" className="header-logo"><span className="logo-star" aria-hidden="true">✦</span> MY DRAMA DIARY</Link>
         <div className="header-right">
           <Link href={user ? "/products" : "/login"} className="user-chip"><span className="avatar">{name[0]}</span><span>{name}</span></Link>
           <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="메뉴 열기" aria-expanded={menuOpen}><span /><span /><span /></button>
@@ -69,7 +69,6 @@ export default function Home() {
 
       <section className="page-header">
         <i className="sparkle s1">✦</i><i className="sparkle s2">☆</i><i className="sparkle s3">✧</i><i className="sparkle s4">★</i>
-        <span className="kicker">✦ MY DRAMA DIARY</span>
         <h1>오늘의 드라마 일기장 🎬</h1>
         <p>다들 어떤 드라마 보고 계세요?</p>
       </section>

@@ -5,7 +5,7 @@ export interface CreateProductRequest {
   category: string;
   s3Key: string;
   content: string;
-  tags: string[];
+  tags: string;
 }
 
 export interface Product extends CreateProductRequest {
