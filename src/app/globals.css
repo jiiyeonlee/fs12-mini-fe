@@ -746,6 +746,7 @@ input:focus-visible {
 
 /* 드라마 일기 등록 */
 .write-page { min-height: 100vh; }
+.auth-guard { min-height: 100vh; background: var(--bg); }
 .write-main { max-width: 640px; margin: 0 auto; padding: 29px 20px 64px; }
 .back-link { display: inline-flex; padding: 4px 13px; margin-bottom: 19px; border: 2px solid var(--ink); border-radius: 999px; background: #fff; box-shadow: 2px 2px var(--ink); font-family: "OmuDaye", sans-serif; font-weight: 800; text-decoration: none; transition: .15s; }
 .back-link:hover { transform: translate(-1px,-1px); }
